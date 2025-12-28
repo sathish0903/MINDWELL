@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#5B4B8A">
+    <meta name="description" content="MindWell - Your Mental Health Wellness App">
+    <title>MindWell - Mental Health & Wellness</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #F8F9FA;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            animation: slideDown 0.5s ease-out;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 80px;
+            padding: 20px;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+
+        .nav-tab {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            background: #E8E8E8;
+            color: #333;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .nav-tab:hover {
+            background: #D8D8D8;
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Section Styles */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-subtitle {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .card-description {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #E8E8E8;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #D8D8D8;
+        }
+
+        .btn-success {
+            background: #10B981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-danger {
+            background: #EF4444;
+            color: white;
+        }
+
+        .btn-full {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* Mood Tracker */
+        .mood-options {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .mood-btn {
+            padding: 15px;
+            border: 2px solid #E8E8E8;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            font-size: 28px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 80px;
+        }
+
+        .mood-btn:hover {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        .mood-btn.selected {
+            border-color: #667eea;
+            background: #F0F4FF;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Game Styles */
+        .game-container {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .memory-card:hover {
+            transform: scale(1.05);
+        }
+
+        .memory-card.flipped {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .memory-card.matched {
+            background: #10B981;
+            color: white;
+            cursor: default;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Breathing Exercise */
+        .breathing-circle {
+            width: 200px;
+            height: 200px;
+            margin: 30px auto;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+            animation: breathe 8s infinite;
+            box-shadow: 0 0 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .breathing-circle.paused {
+            animation: none;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1.2); }
+            75% { transform: scale(1.1); }
+        }
+
+        .breathing-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 16px;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* Input Styles */
+        .input-group {
+            margin: 15px 0;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #E8E8E8;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="number"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border-top: 1px solid #E8E8E8;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            cursor: pointer;
+            padding: 10px;
+            transition: all 0.3s ease;
+            border: none;
+            background: none;
+            font-size: 24px;
+            color: #999;
+        }
+
+        .nav-item.active {
+            color: #667eea;
+            transform: scale(1.1);
+        }
+
+        .nav-item:hover {
+            color: #667eea;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .pulse {
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-header {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        /* Alert/Toast */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            display: none;
+            animation: slideUp 0.3s ease;
+            z-index: 900;
+            max-width: 80%;
+            text-align: center;
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #E8E8E8;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .app-container {
+                box-shadow: none;
+            }
+
+            .memory-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🧠 MindWell</h1>
+            <p>Your Mental Health Companion</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Home Section -->
+            <section id="home" class="section active">
+                <div class="nav-tabs">
+                    <button class="nav-tab active" onclick="switchTab('today')">Today's Check-In</button>
+                    <button class="nav-tab" onclick="switchTab('resources')">Resources</button>
+                </div>
+
+                <!-- Today's Check-In -->
+                <div id="today" class="tab-content active">
+                    <div class="card">
+                        <div class="card-title">📊 How are you feeling today?</div>
+                        <div class="mood-options" id="moodOptions">
+                            <button class="mood-btn" data-mood="1">😢</button>
+                            <button class="mood-btn" data-mood="2">😕</button>
+                            <button class="mood-btn" data-mood="3">😐</button>
+                            <button class="mood-btn" data-mood="4">🙂</button>
+                            <button class="mood-btn" data-mood="5">😄</button>
+                        </div>
+                        <button class="btn btn-primary btn-full" onclick="saveMood()">Save Mood</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">✨ Quick Wellness Tips</div>
+                        <div class="card-description">
+                            💧 <strong>Stay Hydrated:</strong> Drink water regularly throughout the day<br><br>
+                            🚶 <strong>Take Walks:</strong> A 10-minute walk can boost your mood<br><br>
+                            📱 <strong>Digital Detox:</strong> Take a break from screens every hour<br><br>
+                            🎵 <strong>Listen to Music:</strong> Your favorite songs can lift your spirits
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="streakCount">0</div>
+                            <div class="stat-label">Day Streak</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalMoods">0</div>
+                            <div class="stat-label">Total Check-ins</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="gamesPlayed">0</div>
+                            <div class="stat-label">Games Played</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="avgMood">--</div>
+                            <div class="stat-label">Avg Mood</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resources Tab -->
+                <div id="resources" class="tab-content hidden">
+                    <div class="card">
+                        <div class="card-title">😰 Managing Stress</div>
+                        <div class="card-description">
+                            <strong>Techniques:</strong><br>
+                            • Progressive Muscle Relaxation<br>
+                            • Deep Breathing Exercises<br>
+                            • Time Management<br>
+                            • Exercise & Physical Activity<br><br>
+                            Remember: Small steps lead to big changes. Be patient with yourself.
+                        </div>
+                        <button class="btn btn-primary btn-full" onclick="openSection('breathing')">Try Breathing Exercise</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">😔 Managing Depression</div>
+                        <div class="card-description">
+                            <strong>Helpful Approaches:</strong><br>
+                            • Keep a journal of your feelings<br>
+                            • Reach out to friends & family<br>
+                            • Engage in activities you enjoy<br>
+                            • Maintain a routine<br>
+                            • Consider professional help<br><br>
+                            🆘 <strong>Crisis Resources:</strong><br>
+                            National Helpline: 1-800-662-4357 (US)<br>
+                            International: findahelpline.com
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">🎯 Coping Strategies</div>
+                        <div class="card-description">
+                            <strong>Daily Practices:</strong><br>
+                            ✅ Meditation (5-10 min)<br>
+                            ✅ Journaling thoughts<br>
+                            ✅ Physical exercise<br>
+                            ✅ Social connection<br>
+                            ✅ Quality sleep<br>
+                            ✅ Healthy eating<br>
+                            ✅ Gratitude practice
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Games Section -->
+            <section id="games" class="section">
+                <div class="nav-tabs">
+                    <button class="nav-tab active" onclick="switchGameTab('memory')">Memory Game</button>
+                    <button class="nav-tab" onclick="switchGameTab('breathing')">Breathing</button>
+                    <button class="nav-tab" onclick="switchGameTab('colors')">Color Match</button>
+                </div>
+
+                <!-- Memory Game -->
+                <div id="memory" class="game-container tab-content active">
+                    <div class="card-title">🧠 Memory Match Game</div>
+                    <div class="card-subtitle">Improve focus and concentration</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="memoryProgress"></div>
+                    </div>
+                    <div class="memory-grid" id="memoryGrid"></div>
+                    <button class="btn btn-primary btn-full" onclick="startMemoryGame()">Start Game</button>
+                    <div style="margin-top: 15px; text-align: center; color: #666;">
+                        <p>Matches: <span id="matchCount">0</span>/6</p>
+                    </div>
+                </div>
+
+                <!-- Breathing Exercise -->
+                <div id="breathing" class="game-container tab-content hidden">
+                    <div class="card-title">🫁 Guided Breathing Exercise</div>
+                    <div class="card-subtitle">Reduce stress in 5 minutes</div>
+                    <div class="breathing-circle pulse" id="breathingCircle">
+                        <span id="breathingText">Breathe In</span>
+                    </div>
+                    <div class="breathing-text" id="breathingInstructions">
+                        Follow the circle. Breathe in for 4 counts, hold for 4, breathe out for 4.
+                    </div>
+                    <button class="btn btn-primary btn-full" id="breathingBtn" onclick="startBreathingExercise()">Start Exercise</button>
+                </div>
+
+                <!-- Color Match Game -->
+                <div id="colors" class="game-container tab-content hidden">
+                    <div class="card-title">🎨 Color Match Game</div>
+                    <div class="card-subtitle">Test your reaction time</div>
+                    <div style="text-align: center; margin: 30px 0;">
+                        <div id="colorBox" style="width: 150px; height: 150px; margin: 0 auto; border-radius: 15px; background: #667eea; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);"></div>
+                    </div>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <p style="font-size: 16px; color: #666; margin-bottom: 15px;">Click the box when it matches the color:</p>
+                        <p style="font-size: 28px; font-weight: 700; color: #667eea;" id="targetColor">RED</p>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0;">
+                        <div style="text-align: center; color: #666;">
+                            <p style="font-size: 14px;">Time: <span id="gameTime" style="font-weight: 700;">0.0</span>s</p>
+                        </div>
+                        <div style="text-align: center; color: #666;">
+                            <p style="font-size: 14px;">Score: <span id="gameScore" style="font-weight: 700;">0</span></p>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="startColorGame()">Start Game</button>
+                </div>
+            </section>
+
+            <!-- Journal Section -->
+            <section id="journal" class="section">
+                <div class="card">
+                    <div class="card-title">📔 My Journal</div>
+                    <div class="card-subtitle">Write your thoughts and feelings</div>
+                    <div class="input-group">
+                        <label class="input-label">Today's Entry</label>
+                        <textarea id="journalEntry" placeholder="How was your day? What are you feeling right now?"></textarea>
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="saveJournal()">Save Entry</button>
+                </div>
+
+                <div id="journalEntries"></div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="section">
+                <div class="card">
+                    <div class="card-title">👤 Your Profile</div>
+                    <div class="input-group">
+                        <label class="input-label">Name</label>
+                        <input type="text" id="userName" placeholder="Your name">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Email</label>
+                        <input type="email" id="userEmail" placeholder="your@email.com">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Age</label>
+                        <input type="number" id="userAge" placeholder="Your age" min="13" max="120">
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="saveProfile()">Save Profile</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📈 Your Statistics</div>
+                    <div class="card-description">
+                        <strong>Mood History:</strong><br>
+                        <div id="moodHistory" style="margin-top: 10px;"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">⚙️ Settings</div>
+                    <button class="btn btn-secondary btn-full" onclick="clearAllData()">Clear All Data</button>
+                    <button class="btn btn-secondary btn-full" style="margin-top: 10px;" onclick="exportData()">Export Data</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <button class="nav-item active" onclick="navigateTo('home', this)">🏠</button>
+            <button class="nav-item" onclick="navigateTo('games', this)">🎮</button>
+            <button class="nav-item" onclick="navigateTo('journal', this)">📔</button>
+            <button class="nav-item" onclick="navigateTo('profile', this)">👤</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ==================== App State ====================
+        const appData = {
+            moods: [],
+            journals: [],
+            games: { memory: 0, breathing: 0, colors: 0 },
+            profile: { name: '', email: '', age: '' },
+            lastMoodDate: null
+        };
+
+        let currentMood = null;
+        let memoryGameActive = false;
+        let memoryCards = [];
+        let breathingActive = false;
+        let colorGameActive = false;
+
+        // ==================== Initialization ====================
+        function init() {
+            loadData();
+            loadProfile();
+            updateStats();
+            setupMoodListeners();
+        }
+
+        // ==================== Data Management ====================
+        function saveData() {
+            localStorage.setItem('mindwellData', JSON.stringify(appData));
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('mindwellData');
+            if (saved) {
+                Object.assign(appData, JSON.parse(saved));
+            }
+        }
+
+        function clearAllData() {
+            if (confirm('Are you sure? This will delete all your data.')) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+
+        function exportData() {
+            const dataStr = JSON.stringify(appData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'mindwell-data.json';
+            link.click();
+            showToast('Data exported successfully!');
+        }
+
+        // ==================== Navigation ====================
+        function navigateTo(sectionId, element) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function openSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            if (sectionId === 'games') navItems[1].classList.add('active');
+            if (sectionId === 'journal') navItems[2].classList.add('active');
+            if (sectionId === 'profile') navItems[3].classList.add('active');
+            if (sectionId === 'home') navItems[0].classList.add('active');
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
+            document.getElementById(tabName).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function switchGameTab(tabName) {
+            document.querySelectorAll('.game-container').forEach(t => t.classList.add('hidden'));
+            document.getElementById(tabName).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // ==================== Mood Tracking ====================
+        function setupMoodListeners() {
+            document.querySelectorAll('.mood-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+                    this.classList.add('selected');
+                    currentMood = this.dataset.mood;
+                });
+            });
+        }
+
+        function saveMood() {
+            if (!currentMood) {
+                showToast('Please select a mood first!');
+                return;
+            }
+
+            const today = new Date().toDateString();
+            const moodEntry = {
+                mood: currentMood,
+                date: today,
+                timestamp: new Date().getTime()
+            };
+
+            appData.moods.push(moodEntry);
+            appData.lastMoodDate = today;
+            saveData();
+            updateStats();
+            showToast('✨ Mood saved! You\'re doing great!');
+            
+            document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+            currentMood = null;
+        }
+
+        function updateStats() {
+            const totalMoods = appData.moods.length;
+            document.getElementById('totalMoods').textContent = totalMoods;
+
+            let sum = 0;
+            if (totalMoods > 0) {
+                sum = appData.moods.reduce((acc, m) => acc + parseInt(m.mood), 0);
+                const avgMood = (sum / totalMoods).toFixed(1);
+                document.getElementById('avgMood').textContent = getMoodEmoji(Math.round(avgMood));
+            }
+
+            document.getElementById('gamesPlayed').textContent = 
+                appData.games.memory + appData.games.breathing + appData.games.colors;
+
+            updateStreak();
+            updateMoodHistory();
+        }
+
+        function getMoodEmoji(mood) {
+            const emojis = { 1: '😢', 2: '😕', 3: '😐', 4: '🙂', 5: '😄' };
+            return emojis[mood] || '--';
+        }
+
+        function updateStreak() {
+            let streak = 0;
+            if (appData.moods.length === 0) return;
+
+            const today = new Date();
+            let checkDate = new Date(today);
+            
+            while (appData.moods.some(m => m.date === checkDate.toDateString())) {
+                streak++;
+                checkDate.setDate(checkDate.getDate() - 1);
+            }
+
+            document.getElementById('streakCount').textContent = streak;
+        }
+
+        function updateMoodHistory() {
+            const historyDiv = document.getElementById('moodHistory');
+            if (appData.moods.length === 0) {
+                historyDiv.innerHTML = '<p style="color: #999;">No moods logged yet. Start tracking today!</p>';
+                return;
+            }
+
+            const recent = appData.moods.slice(-10).reverse();
+            historyDiv.innerHTML = recent.map(m => 
+                `<div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #E8E8E8;">
+                    <span>${m.date}</span>
+                    <span style="font-size: 20px;">${getMoodEmoji(m.mood)}</span>
+                </div>`
+            ).join('');
+        }
+
+        // ==================== Memory Game ====================
+        function startMemoryGame() {
+            if (memoryGameActive) return;
+            memoryGameActive = true;
+
+            const symbols = ['🌟', '🎨', '🎵', '🌊', '🔥', '🌙'];
+            memoryCards = [...symbols, ...symbols].sort(() => Math.random() - 0.5);
+
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+
+            memoryCards.forEach((symbol, index) => {
+                const card = document.createElement('button');
+                card.className = 'memory-card';
+                card.dataset.index = index;
+                card.textContent = '?';
+                card.onclick = () => flipCard(card, symbol, index);
+                grid.appendChild(card);
+            });
+
+            document.querySelector('[onclick*="startMemoryGame"]').textContent = 'Playing...';
+            document.querySelector('[onclick*="startMemoryGame"]').disabled = true;
+        }
+
+        function flipCard(cardElement, symbol, index) {
+            if (!memoryGameActive || cardElement.classList.contains('flipped') || cardElement.classList.contains('matched')) return;
+
+            cardElement.textContent = symbol;
+            cardElement.classList.add('flipped');
+
+            const flipped = document.querySelectorAll('.memory-card.flipped:not(.matched)');
+            
+            if (flipped.length === 2) {
+                const [card1, card2] = flipped;
+                if (card1.textContent === card2.textContent) {
+                    card1.classList.add('matched');
+                    card2.classList.add('matched');
+                    
+                    const matchCount = document.querySelectorAll('.memory-card.matched').length / 2;
+                    document.getElementById('matchCount').textContent = matchCount;
+                    document.getElementById('memoryProgress').style.width = (matchCount / 6 * 100) + '%';
+
+                    if (matchCount === 6) {
+                        memoryGameActive = false;
+                        appData.games.memory++;
+                        saveData();
+                        setTimeout(() => {
+                            showToast('🎉 Amazing! All pairs matched!');
+                            document.querySelector('[onclick*="startMemoryGame"]').textContent = 'Start Game';
+                            document.querySelector('[onclick*="startMemoryGame"]').disabled = false;
+                        }, 500);
+                    }
+                } else {
+                    setTimeout(() => {
+                        card1.textContent = '?';
+                        card2.textContent = '?';
+                        card1.classList.remove('flipped');
+                        card2.classList.remove('flipped');
+                    }, 600);
+                }
+            }
+        }
+
+        // ==================== Breathing Exercise ====================
+        function startBreathingExercise() {
+            if (breathingActive) return;
+            breathingActive = true;
+
+            const circle = document.getElementById('breathingCircle');
+            const text = document.getElementById('breathingText');
+            const btn = document.getElementById('breathingBtn');
+
+            circle.classList.remove('paused');
+            btn.textContent = 'Stop Exercise';
+            btn.onclick = () => stopBreathing();
+
+            let phase = 0;
+            const phases = ['Breathe In', 'Hold', 'Breathe Out', 'Hold'];
+            const durations = [4000, 4000, 4000, 4000];
+            let totalTime = 0;
+            const sessionDuration = 5 * 60 * 1000; // 5 minutes
+
+            function nextPhase() {
+                if (totalTime >= sessionDuration) {
+                    stopBreathing();
+                    appData.games.breathing++;
+                    saveData();
+                    showToast('🫁 Great breathing session! You should feel more relaxed.');
+                    return;
+                }
+
+                text.textContent = phases[phase];
+                phase = (phase + 1) % phases.length;
+                totalTime += durations[phase];
+                setTimeout(nextPhase, durations[(phase - 1 + phases.length) % phases.length]);
+            }
+
+            nextPhase();
+        }
+
+        function stopBreathing() {
+            breathingActive = false;
+            const circle = document.getElementById('breathingCircle');
+            const btn = document.getElementById('breathingBtn');
+            circle.classList.add('paused');
+            circle.style.transform = 'scale(1)';
+            btn.textContent = 'Start Exercise';
+            btn.onclick = () => startBreathingExercise();
+        }
+
+        // ==================== Color Match Game ====================
+        function startColorGame() {
+            if (colorGameActive) return;
+            colorGameActive = true;
+
+            const colors = ['RED', 'BLUE', 'GREEN', 'YELLOW', 'PURPLE', 'ORANGE'];
+            const colorValues = {
+                'RED': '#EF4444',
+                'BLUE': '#3B82F6',
+                'GREEN': '#10B981',
+                'YELLOW': '#F59E0B',
+                'PURPLE': '#A855F7',
+                'ORANGE': '#F97316'
+            };
+
+            let score = 0;
+            let rounds = 0;
+            const maxRounds = 5;
+
+            function playRound() {
+                if (rounds >= maxRounds) {
+                    colorGameActive = false;
+                    appData.games.colors++;
+                    saveData();
+                    showToast('🎨 Game Over! Score: ' + score);
+                    document.querySelector('[onclick*="startColorGame"]').textContent = 'Start Game';
+                    return;
+                }
+
+                const targetColor = colors[Math.floor(Math.random() * colors.length)];
+                const boxColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                document.getElementById('targetColor').textContent = targetColor;
+                document.getElementById('colorBox').style.background = colorValues[boxColor];
+                document.getElementById('gameScore').textContent = score;
+                
+                const startTime = Date.now();
+                let clicked = false;
+                const box = document.getElementById('colorBox');
+
+                function handleClick() {
+                    if (clicked) return;
+                    clicked = true;
+                    
+                    const time = (Date.now() - startTime) / 1000;
+                    document.getElementById('gameTime').textContent = time.toFixed(2);
+
+                    if (targetColor === boxColor) {
+                        score++;
+                        showToast('✨ Correct!');
+                    } else {
+                        showToast('❌ Wrong! Try again.');
+                    }
+
+                    rounds++;
+                    box.removeEventListener('click', handleClick);
+                    setTimeout(playRound, 1000);
+                }
+
+                box.addEventListener('click', handleClick);
+                setTimeout(() => {
+                    if (!clicked) {
+                        handleClick();
+                    }
+                }, 5000);
+            }
+
+            document.querySelector('[onclick*="startColorGame"]').textContent = 'Playing...';
+            playRound();
+        }
+
+        // ==================== Journal ====================
+        function saveJournal() {
+            const entry = document.getElementById('journalEntry').value.trim();
+            if (!entry) {
+                showToast('Please write something!');
+                return;
+            }
+
+            const journalEntry = {
+                text: entry,
+                date: new Date().toDateString(),
+                timestamp: new Date().getTime()
+            };
+
+            appData.journals.push(journalEntry);
+            saveData();
+            document.getElementById('journalEntry').value = '';
+            displayJournalEntries();
+            showToast('📔 Journal entry saved!');
+        }
+
+        function displayJournalEntries() {
+            const container = document.getElementById('journalEntries');
+            if (appData.journals.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #999; margin-top: 20px;">No journal entries yet. Start writing!</p>';
+                return;
+            }
+
+            const recent = appData.journals.slice(-5).reverse();
+            container.innerHTML = recent.map((entry, idx) => 
+                `<div class="card">
+                    <div class="card-title">📝 ${entry.date}</div>
+                    <div class="card-description">${entry.text}</div>
+                    <button class="btn btn-danger" onclick="deleteJournal(${appData.journals.length - 1 - idx})">Delete</button>
+                </div>`
+            ).join('');
+        }
+
+        function deleteJournal(index) {
+            if (confirm('Delete this entry?')) {
+                appData.journals.splice(index, 1);
+                saveData();
+                displayJournalEntries();
+                showToast('Entry deleted');
+            }
+        }
+
+        // ==================== Profile ====================
+        function saveProfile() {
+            appData.profile.name = document.getElementById('userName').value;
+            appData.profile.email = document.getElementById('userEmail').value;
+            appData.profile.age = document.getElementById('userAge').value;
+            saveData();
+            showToast('👤 Profile saved!');
+        }
+
+        function loadProfile() {
+            if (appData.profile.name) {
+                document.getElementById('userName').value = appData.profile.name;
+                document.getElementById('userEmail').value = appData.profile.email;
+                document.getElementById('userAge').value = appData.profile.age;
+            }
+            displayJournalEntries();
+        }
+
+        // ==================== Utilities ====================
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Initialize app on load
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>

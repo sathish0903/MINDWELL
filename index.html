@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#5B4B8A">
+    <meta name="description" content="MindWell - Your Mental Health Wellness App. Manage stress, depression, play games, and track your mental health.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="MindWell">
+    <meta name="msapplication-TileColor" content="#667eea">
+    <meta name="application-name" content="MindWell">
+    <meta name="msapplication-TileImage" content="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23667eea' width='192' height='192'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='100' fill='white' font-family='Arial'>🧠</text></svg>">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23667eea' width='192' height='192'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='100' fill='white' font-family='Arial'>🧠</text></svg>">
+    <title>MindWell - Mental Health & Wellness</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #F8F9FA;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            animation: slideDown 0.5s ease-out;
+            padding-top: max(20px, env(safe-area-inset-top));
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 80px;
+            padding: 20px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding: 10px 0;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .nav-tab {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            background: #E8E8E8;
+            color: #333;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            animation: fadeIn 0.5s ease-out;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .nav-tab:hover {
+            background: #D8D8D8;
+        }
+
+        .nav-tab:active {
+            transform: scale(0.95);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Section Styles */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .card:active {
+            transform: translateY(-2px);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-subtitle {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .card-description {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #E8E8E8;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #D8D8D8;
+        }
+
+        .btn-success {
+            background: #10B981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-danger {
+            background: #EF4444;
+            color: white;
+        }
+
+        .btn-full {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* Mood Tracker */
+        .mood-options {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .mood-btn {
+            padding: 15px;
+            border: 2px solid #E8E8E8;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            font-size: 28px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 80px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .mood-btn:hover {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        .mood-btn:active {
+            transform: scale(0.95);
+        }
+
+        .mood-btn.selected {
+            border-color: #667eea;
+            background: #F0F4FF;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Game Styles */
+        .game-container {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .memory-card:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .memory-card:active {
+            transform: scale(0.92);
+        }
+
+        .memory-card.flipped {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            animation: flipBounce 0.4s ease;
+        }
+
+        .memory-card.matched {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            cursor: default;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            animation: matchPulse 0.6s ease;
+        }
+
+        @keyframes flipBounce {
+            0% { transform: rotateY(0); }
+            50% { transform: rotateY(90deg) scale(1.1); }
+            100% { transform: rotateY(0); }
+        }
+
+        @keyframes matchPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* Breathing Exercise */
+        .breathing-circle {
+            width: 200px;
+            height: 200px;
+            margin: 30px auto;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+            animation: breathe 8s infinite;
+            box-shadow: 0 0 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .breathing-circle.paused {
+            animation: none;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1.2); }
+            75% { transform: scale(1.1); }
+        }
+
+        .breathing-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 16px;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* Input Styles */
+        .input-group {
+            margin: 15px 0;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #E8E8E8;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="number"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border-top: 1px solid #E8E8E8;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0 max(10px, env(safe-area-inset-bottom));
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            cursor: pointer;
+            padding: 10px;
+            transition: all 0.3s ease;
+            border: none;
+            background: none;
+            font-size: 24px;
+            color: #999;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .nav-item.active {
+            color: #667eea;
+            transform: scale(1.1);
+        }
+
+        .nav-item:hover {
+            color: #667eea;
+        }
+
+        .nav-item:active {
+            transform: scale(0.95);
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .pulse {
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            display: none;
+            animation: slideUp 0.3s ease, slideDown 0.3s ease 2.7s forwards;
+            z-index: 900;
+            max-width: 80%;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #E8E8E8;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .app-container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            .memory-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Tracker Styles */
+        .tracker-content {
+            display: none;
+        }
+
+        .tracker-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .status-button {
+            padding: 10px 16px;
+            border: 2px solid #E8E8E8;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .status-button.active {
+            border-color: #667eea;
+            background: #F0F4FF;
+            color: #667eea;
+        }
+
+        .routine-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .routine-item.completed {
+            border-left-color: #10B981;
+            opacity: 0.8;
+        }
+
+        .routine-item.in-progress {
+            border-left-color: #F59E0B;
+        }
+
+        .routine-status {
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .routine-status.completed {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .routine-status.in-progress {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .routine-status.not-started {
+            background: #F3F4F6;
+            color: #374151;
+        }
+
+        /* Calendar Styles */
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+            background: white;
+            border: 1px solid #E8E8E8;
+        }
+
+        .calendar-day:hover {
+            transform: scale(1.1);
+        }
+
+        .calendar-day.good {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .calendar-day.medium {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .calendar-day.low {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .calendar-day.today {
+            border: 2px solid #667eea;
+            box-shadow: 0 0 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .mood-entry {
+            background: #F8F9FA;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 8px 0;
+            border-left: 4px solid #667eea;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mood-time-badge {
+            background: #667eea;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🧠 MindWell</h1>
+            <p>Your Mental Health Companion</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Home Section -->
+            <section id="home" class="section active">
+                <div class="nav-tabs">
+                    <button class="nav-tab active" onclick="switchTab('today')">Today's Check-In</button>
+                    <button class="nav-tab" onclick="switchTab('resources')">Resources</button>
+                </div>
+
+                <!-- Today's Check-In -->
+                <div id="today" class="tab-content active">
+                    <div class="card">
+                        <div class="card-title">📊 How are you feeling today?</div>
+                        <div class="card-subtitle">Your mental health matters</div>
+                        <div class="mood-options" id="moodOptions">
+                            <button class="mood-btn" data-mood="1" title="Very Bad">😢</button>
+                            <button class="mood-btn" data-mood="2" title="Bad">😕</button>
+                            <button class="mood-btn" data-mood="3" title="Okay">😐</button>
+                            <button class="mood-btn" data-mood="4" title="Good">🙂</button>
+                            <button class="mood-btn" data-mood="5" title="Excellent">😄</button>
+                        </div>
+                        <button class="btn btn-primary btn-full" onclick="saveMood()">Save Mood</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">✨ Quick Wellness Tips</div>
+                        <div class="card-description">
+                            💧 <strong>Stay Hydrated:</strong> Drink water regularly throughout the day<br><br>
+                            🚶 <strong>Take Walks:</strong> A 10-minute walk can boost your mood<br><br>
+                            📱 <strong>Digital Detox:</strong> Take a break from screens every hour<br><br>
+                            🎵 <strong>Listen to Music:</strong> Your favorite songs can lift your spirits
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="streakCount">0</div>
+                            <div class="stat-label">Day Streak</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalMoods">0</div>
+                            <div class="stat-label">Total Check-ins</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="gamesPlayed">0</div>
+                            <div class="stat-label">Games Played</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="avgMood">--</div>
+                            <div class="stat-label">Avg Mood</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resources Tab -->
+                <div id="resources" class="tab-content hidden">
+                    <div class="card">
+                        <div class="card-title">😰 Managing Stress</div>
+                        <div class="card-description">
+                            <strong>Techniques:</strong><br>
+                            • Progressive Muscle Relaxation<br>
+                            • Deep Breathing Exercises<br>
+                            • Time Management<br>
+                            • Exercise & Physical Activity<br><br>
+                            Remember: Small steps lead to big changes. Be patient with yourself.
+                        </div>
+                        <button class="btn btn-primary btn-full" onclick="openSection('games')">Try Breathing Exercise</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">😔 Managing Depression</div>
+                        <div class="card-description">
+                            <strong>Helpful Approaches:</strong><br>
+                            • Keep a journal of your feelings<br>
+                            • Reach out to friends & family<br>
+                            • Engage in activities you enjoy<br>
+                            • Maintain a routine<br>
+                            • Consider professional help<br><br>
+                            🆘 <strong>Crisis Resources:</strong><br>
+                            National Helpline: 1-800-662-4357 (US)<br>
+                            International: findahelpline.com
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">🎯 Coping Strategies</div>
+                        <div class="card-description">
+                            <strong>Daily Practices:</strong><br>
+                            ✅ Meditation (5-10 min)<br>
+                            ✅ Journaling thoughts<br>
+                            ✅ Physical exercise<br>
+                            ✅ Social connection<br>
+                            ✅ Quality sleep<br>
+                            ✅ Healthy eating<br>
+                            ✅ Gratitude practice
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Games Section -->
+            <section id="games" class="section">
+                <div class="nav-tabs">
+                    <button class="nav-tab active" onclick="switchGameTab('memory')">Memory Game</button>
+                    <button class="nav-tab" onclick="switchGameTab('breathing')">Breathing</button>
+                    <button class="nav-tab" onclick="switchGameTab('colors')">Color Match</button>
+                </div>
+
+                <!-- Memory Game -->
+                <div id="memory" class="game-container tab-content active">
+                    <div class="card-title">🧠 Memory Match Game</div>
+                    <div class="card-subtitle">Improve focus and concentration</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="memoryProgress"></div>
+                    </div>
+                    <div class="memory-grid" id="memoryGrid"></div>
+                    <button class="btn btn-primary btn-full" onclick="startMemoryGame()">Start Game</button>
+                    <div style="margin-top: 15px; text-align: center; color: #666;">
+                        <p>Matches: <span id="matchCount">0</span>/6</p>
+                    </div>
+                </div>
+
+                <!-- Breathing Exercise -->
+                <div id="breathing" class="game-container tab-content hidden">
+                    <div class="card-title">🫁 Guided Breathing Exercise</div>
+                    <div class="card-subtitle">Reduce stress in 5 minutes</div>
+                    <div class="breathing-circle pulse" id="breathingCircle">
+                        <span id="breathingText">Breathe In</span>
+                    </div>
+                    <div class="breathing-text" id="breathingInstructions">
+                        Follow the circle. Breathe in for 4 counts, hold for 4, breathe out for 4.
+                    </div>
+                    <button class="btn btn-primary btn-full" id="breathingBtn" onclick="startBreathingExercise()">Start Exercise</button>
+                </div>
+
+                <!-- Color Match Game -->
+                <div id="colors" class="game-container tab-content hidden">
+                    <div class="card-title">🎨 Color Match Game</div>
+                    <div class="card-subtitle">Test your reaction time</div>
+                    <div style="text-align: center; margin: 30px 0;">
+                        <div id="colorBox" style="width: 150px; height: 150px; margin: 0 auto; border-radius: 15px; background: #667eea; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);"></div>
+                    </div>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <p style="font-size: 16px; color: #666; margin-bottom: 15px;">Click the box when it matches the color:</p>
+                        <p style="font-size: 28px; font-weight: 700; color: #667eea;" id="targetColor">RED</p>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0;">
+                        <div style="text-align: center; color: #666;">
+                            <p style="font-size: 14px;">Time: <span id="gameTime" style="font-weight: 700;">0.0</span>s</p>
+                        </div>
+                        <div style="text-align: center; color: #666;">
+                            <p style="font-size: 14px;">Score: <span id="gameScore" style="font-weight: 700;">0</span></p>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="startColorGame()">Start Game</button>
+                </div>
+            </section>
+
+            <!-- Journal Section -->
+            <section id="journal" class="section">
+                <div class="card">
+                    <div class="card-title">📔 My Journal</div>
+                    <div class="card-subtitle">Write your thoughts and feelings</div>
+                    <div class="input-group">
+                        <label class="input-label">Today's Entry</label>
+                        <textarea id="journalEntry" placeholder="How was your day? What are you feeling right now?"></textarea>
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="saveJournal()">Save Entry</button>
+                </div>
+
+                <div id="journalEntries"></div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="section">
+                <div class="card">
+                    <div class="card-title">👤 Your Profile</div>
+                    <div class="input-group">
+                        <label class="input-label">Name</label>
+                        <input type="text" id="userName" placeholder="Your name">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Email</label>
+                        <input type="email" id="userEmail" placeholder="your@email.com">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Age</label>
+                        <input type="number" id="userAge" placeholder="Your age" min="13" max="120">
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="saveProfile()">Save Profile</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📈 Your Statistics</div>
+                    <div class="card-description">
+                        <strong>Mood History:</strong><br>
+                        <div id="moodHistory" style="margin-top: 10px;"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">⚙️ Settings</div>
+                    <button class="btn btn-secondary btn-full" onclick="clearAllData()">Clear All Data</button>
+                    <button class="btn btn-secondary btn-full" style="margin-top: 10px;" onclick="exportData()">Export Data</button>
+                </div>
+            </section>
+
+            <!-- Daily Tracker Section -->
+            <section id="tracker" class="section">
+                <div class="nav-tabs">
+                    <button class="nav-tab active" onclick="switchTrackerTab('mood-tracker')">📊 Mood</button>
+                    <button class="nav-tab" onclick="switchTrackerTab('productivity-tracker')">⚡ Productivity</button>
+                    <button class="nav-tab" onclick="switchTrackerTab('calendar')">📅 Calendar</button>
+                </div>
+
+                <!-- Daily Mood Tracker -->
+                <div id="mood-tracker" class="tracker-content active">
+                    <div class="card">
+                        <div class="card-title">📊 Daily Mood Tracker</div>
+                        <div class="card-subtitle">Track your mood throughout the day</div>
+                        
+                        <div class="input-group">
+                            <label class="input-label">Current Mood</label>
+                            <div class="mood-options" id="dailyMoodOptions">
+                                <button class="mood-btn" onclick="selectMood('1-Very Bad')">😢</button>
+                                <button class="mood-btn" onclick="selectMood('2-Bad')">😕</button>
+                                <button class="mood-btn" onclick="selectMood('3-Okay')">😐</button>
+                                <button class="mood-btn" onclick="selectMood('4-Good')">🙂</button>
+                                <button class="mood-btn" onclick="selectMood('5-Excellent')">😄</button>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Time of Day</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                <button class="status-button" data-time-btn="morning" onclick="selectTimeOfDay('morning')">🌅 Morning</button>
+                                <button class="status-button" data-time-btn="afternoon" onclick="selectTimeOfDay('afternoon')">☀️ Afternoon</button>
+                                <button class="status-button" data-time-btn="evening" onclick="selectTimeOfDay('evening')">🌆 Evening</button>
+                                <button class="status-button" data-time-btn="night" onclick="selectTimeOfDay('night')">🌙 Night</button>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Notes (Optional)</label>
+                            <textarea id="moodNotes" placeholder="What's on your mind?" style="min-height: 80px;"></textarea>
+                        </div>
+
+                        <button class="btn btn-primary btn-full" onclick="saveDailyMood()">Save Mood Entry</button>
+                    </div>
+
+                    <!-- Today's Mood Summary -->
+                    <div class="card">
+                        <div class="card-title">📈 Today's Mood Summary</div>
+                        <div id="moodHistory" style="color: #666; text-align: center; padding: 20px;">
+                            No entries yet for today
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily Productivity Tracker -->
+                <div id="productivity-tracker" class="tracker-content hidden">
+                    <div class="card">
+                        <div class="card-title">⚡ Daily Productivity Tracker</div>
+                        <div class="card-subtitle">Save your daily routines and goals</div>
+
+                        <div class="input-group">
+                            <label class="input-label">Daily Routine/Activity</label>
+                            <input type="text" id="routineInput" placeholder="E.g., Morning Exercise, Meditation, Work Project">
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Completion Status</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                <button class="status-button active" data-status-btn="not-started" onclick="setStatus('not-started')">⏱️ Not Started</button>
+                                <button class="status-button" data-status-btn="in-progress" onclick="setStatus('in-progress')">🔄 In Progress</button>
+                                <button class="status-button" data-status-btn="completed" onclick="setStatus('completed')" style="grid-column: span 2;">✅ Completed</button>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Productivity Score (1-10)</label>
+                            <input type="range" id="productivityScore" min="1" max="10" value="5" style="width: 100%; cursor: pointer;" onchange="document.getElementById('scoreDisplay').textContent = this.value">
+                            <div style="text-align: center; font-size: 18px; font-weight: 600; color: #667eea; margin-top: 10px;">
+                                Score: <span id="scoreDisplay">5</span>/10
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Notes</label>
+                            <textarea id="routineNotes" placeholder="How did it go?" style="min-height: 80px;"></textarea>
+                        </div>
+
+                        <button class="btn btn-primary btn-full" onclick="saveDailyRoutine()">Save Routine</button>
+                    </div>
+
+                    <!-- Productivity List -->
+                    <div class="card">
+                        <div class="card-title">📋 Today's Routines</div>
+                        <div id="dailyRoutinesList" style="color: #666; text-align: center; padding: 20px;">
+                            No routines saved yet
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calendar View -->
+                <div id="calendar" class="tracker-content hidden">
+                    <div class="card">
+                        <div class="card-title">📅 Improvement Calendar</div>
+                        <div class="card-subtitle">Track your progress month by month</div>
+
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <button class="btn btn-secondary" onclick="previousMonth()" style="padding: 8px 12px;">←</button>
+                            <div style="font-size: 18px; font-weight: 700; color: #333;">
+                                <span id="currentMonth">December 2025</span>
+                            </div>
+                            <button class="btn btn-secondary" onclick="nextMonth()" style="padding: 8px 12px;">→</button>
+                        </div>
+
+                        <!-- Calendar Grid -->
+                        <div style="background: white; padding: 15px; border-radius: 12px; margin-bottom: 20px;">
+                            <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 10px;">
+                                <div style="text-align: center; font-weight: 600; color: #667eea;">Sun</div>
+                                <div style="text-align: center; font-weight: 600; color: #667eea;">Mon</div>
+                                <div style="text-align: center; font-weight: 600; color: #667eea;">Tue</div>
+                                <div style="text-align: center; font-weight: 600; color: #667eea;">Wed</div>
+                                <div style="text-align: center; font-weight: 600; color: #667eea;">Thu</div>
+                                <div style="text-align: center; font-weight: 600; color: #667eea;">Fri</div>
+                                <div style="text-align: center; font-weight: 600; color: #667eea;">Sat</div>
+                            </div>
+                            <div id="calendarGrid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;"></div>
+                        </div>
+
+                        <div style="background: #F0F4FF; padding: 15px; border-radius: 12px; border-left: 4px solid #667eea;">
+                            <strong>📊 Legend:</strong><br>
+                            <span style="display: inline-block; margin: 5px 10px 5px 0;">🟥 Low Mood (1-2)</span><br>
+                            <span style="display: inline-block; margin: 5px 10px 5px 0;">🟨 Medium (3)</span><br>
+                            <span style="display: inline-block; margin: 5px 10px 5px 0;">🟩 Good (4-5)</span><br>
+                            <span style="display: inline-block; margin: 5px 10px 5px 0;">⚪ No data</span>
+                        </div>
+                    </div>
+
+                    <!-- Monthly Stats -->
+                    <div class="card">
+                        <div class="card-title">📈 Monthly Statistics</div>
+                        <div id="monthlyStats" style="color: #666;"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <button class="nav-item active" onclick="navigateTo('home', this)">🏠</button>
+            <button class="nav-item" onclick="navigateTo('games', this)">🎮</button>
+            <button class="nav-item" onclick="navigateTo('tracker', this)">📊</button>
+            <button class="nav-item" onclick="navigateTo('journal', this)">📔</button>
+            <button class="nav-item" onclick="navigateTo('profile', this)">👤</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ==================== Service Worker Registration ====================
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').then(registration => {
+                    console.log('ServiceWorker registered:', registration);
+                }).catch(err => {
+                    console.log('ServiceWorker registration failed:', err);
+                });
+            });
+        }
+
+        // ==================== Install Prompt ====================
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+
+        // ==================== App State ====================
+        const appData = {
+            moods: [],
+            journals: [],
+            games: { memory: 0, breathing: 0, colors: 0 },
+            profile: { name: '', email: '', age: '' },
+            lastMoodDate: null,
+            dailyMoodEntries: [],
+            dailyRoutines: []
+        };
+
+        let currentMood = null;
+        let memoryGameActive = false;
+        let memoryCards = [];
+        let breathingActive = false;
+        let colorGameActive = false;
+
+        // ==================== Initialization ====================
+        function init() {
+            loadData();
+            loadProfile();
+            updateStats();
+            setupMoodListeners();
+            initializeTrackerData();
+            displayMoodHistory();
+            displayDailyRoutines();
+        }
+
+        // ==================== Data Management ====================
+        function saveData() {
+            localStorage.setItem('mindwellData', JSON.stringify(appData));
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('mindwellData');
+            if (saved) {
+                try {
+                    Object.assign(appData, JSON.parse(saved));
+                } catch (e) {
+                    console.error('Failed to load data:', e);
+                }
+            }
+        }
+
+        function clearAllData() {
+            if (confirm('Are you sure? This will delete all your data.')) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+
+        function exportData() {
+            const dataStr = JSON.stringify(appData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `mindwell-backup-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+            showToast('📥 Data exported successfully!');
+        }
+
+        // ==================== Navigation ====================
+        function navigateTo(sectionId, element) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function openSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            if (sectionId === 'games') navItems[1].classList.add('active');
+            if (sectionId === 'journal') navItems[2].classList.add('active');
+            if (sectionId === 'profile') navItems[3].classList.add('active');
+            if (sectionId === 'home') navItems[0].classList.add('active');
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
+            document.getElementById(tabName).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function switchGameTab(tabName) {
+            document.querySelectorAll('.game-container').forEach(t => t.classList.add('hidden'));
+            document.getElementById(tabName).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // ==================== Mood Tracking ====================
+        function setupMoodListeners() {
+            document.querySelectorAll('.mood-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+                    this.classList.add('selected');
+                    currentMood = this.dataset.mood;
+                });
+            });
+        }
+
+        function saveMood() {
+            if (!currentMood) {
+                showToast('Please select a mood first!');
+                return;
+            }
+
+            const today = new Date().toDateString();
+            const moodEntry = {
+                mood: currentMood,
+                date: today,
+                timestamp: new Date().getTime()
+            };
+
+            appData.moods.push(moodEntry);
+            appData.lastMoodDate = today;
+            saveData();
+            updateStats();
+            showToast('✨ Mood saved! You\'re doing great!');
+            
+            document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+            currentMood = null;
+        }
+
+        function updateStats() {
+            const totalMoods = appData.moods.length;
+            document.getElementById('totalMoods').textContent = totalMoods;
+
+            let sum = 0;
+            if (totalMoods > 0) {
+                sum = appData.moods.reduce((acc, m) => acc + parseInt(m.mood), 0);
+                const avgMood = (sum / totalMoods).toFixed(1);
+                document.getElementById('avgMood').textContent = getMoodEmoji(Math.round(avgMood));
+            }
+
+            document.getElementById('gamesPlayed').textContent = 
+                appData.games.memory + appData.games.breathing + appData.games.colors;
+
+            updateStreak();
+            updateMoodHistory();
+        }
+
+        function getMoodEmoji(mood) {
+            const emojis = { 1: '😢', 2: '😕', 3: '😐', 4: '🙂', 5: '😄' };
+            // Handle both old format (numeric) and new format (e.g., "4-Good")
+            const moodNum = parseInt(mood);
+            return emojis[moodNum] || '--';
+        }
+
+        function updateStreak() {
+            let streak = 0;
+            if (appData.moods.length === 0) return;
+
+            const today = new Date();
+            let checkDate = new Date(today);
+            
+            while (appData.moods.some(m => m.date === checkDate.toDateString())) {
+                streak++;
+                checkDate.setDate(checkDate.getDate() - 1);
+            }
+
+            document.getElementById('streakCount').textContent = streak;
+        }
+
+        function updateMoodHistory() {
+            const historyDiv = document.getElementById('moodHistory');
+            if (appData.moods.length === 0) {
+                historyDiv.innerHTML = '<p style="color: #999;">No moods logged yet. Start tracking today!</p>';
+                return;
+            }
+
+            const recent = appData.moods.slice(-10).reverse();
+            historyDiv.innerHTML = recent.map(m => 
+                `<div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #E8E8E8;">
+                    <span>${m.date}</span>
+                    <span style="font-size: 20px;">${getMoodEmoji(m.mood)}</span>
+                </div>`
+            ).join('');
+        }
+
+        // ==================== Memory Game ====================
+        function startMemoryGame() {
+            if (memoryGameActive) return;
+            memoryGameActive = true;
+
+            const symbols = ['🌟', '🎨', '🎵', '🌊', '🔥', '🌙'];
+            memoryCards = [...symbols, ...symbols].sort(() => Math.random() - 0.5);
+
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+            
+            // Show all cards briefly for learning
+            memoryCards.forEach((symbol, index) => {
+                const card = document.createElement('button');
+                card.className = 'memory-card';
+                card.dataset.index = index;
+                card.textContent = symbol;
+                grid.appendChild(card);
+            });
+
+            // Hide cards after 2 seconds
+            setTimeout(() => {
+                grid.innerHTML = '';
+                memoryCards.forEach((symbol, index) => {
+                    const card = document.createElement('button');
+                    card.className = 'memory-card';
+                    card.dataset.index = index;
+                    card.textContent = '?';
+                    card.onclick = () => flipCard(card, symbol, index);
+                    grid.appendChild(card);
+                });
+                showToast('⏱️ Go! Find all matching pairs!');
+            }, 2000);
+
+            document.querySelector('[onclick*="startMemoryGame"]').textContent = 'Playing...';
+            document.querySelector('[onclick*="startMemoryGame"]').disabled = true;
+        }
+
+        function flipCard(cardElement, symbol, index) {
+            if (!memoryGameActive || cardElement.classList.contains('flipped') || cardElement.classList.contains('matched')) return;
+
+            cardElement.textContent = symbol;
+            cardElement.classList.add('flipped');
+
+            const flipped = document.querySelectorAll('.memory-card.flipped:not(.matched)');
+            
+            if (flipped.length === 2) {
+                const [card1, card2] = flipped;
+                if (card1.textContent === card2.textContent) {
+                    card1.classList.add('matched');
+                    card2.classList.add('matched');
+                    
+                    const matchCount = document.querySelectorAll('.memory-card.matched').length / 2;
+                    document.getElementById('matchCount').textContent = matchCount;
+                    document.getElementById('memoryProgress').style.width = (matchCount / 6 * 100) + '%';
+
+                    if (matchCount === 6) {
+                        memoryGameActive = false;
+                        appData.games.memory++;
+                        saveData();
+                        updateStats();
+                        setTimeout(() => {
+                            showToast('🎉 INCREDIBLE! Perfect memory! 🧠⚡');
+                            document.querySelector('[onclick*="startMemoryGame"]').textContent = 'Play Again';
+                            document.querySelector('[onclick*="startMemoryGame"]').disabled = false;
+                        }, 300);
+                    }
+                } else {
+                    setTimeout(() => {
+                        card1.textContent = '?';
+                        card2.textContent = '?';
+                        card1.classList.remove('flipped');
+                        card2.classList.remove('flipped');
+                    }, 400);
+                }
+            }
+        }
+
+        // ==================== Breathing Exercise ====================
+        function startBreathingExercise() {
+            if (breathingActive) return;
+            breathingActive = true;
+
+            const circle = document.getElementById('breathingCircle');
+            const text = document.getElementById('breathingText');
+            const btn = document.getElementById('breathingBtn');
+
+            circle.classList.remove('paused');
+            btn.textContent = 'Stop Exercise';
+            btn.onclick = () => stopBreathing();
+
+            let phase = 0;
+            const phases = ['Breathe In 🌬️', 'Hold 🫁', 'Breathe Out 😌', 'Hold 🧘'];
+            const durations = [4000, 4000, 4000, 4000];
+            let totalTime = 0;
+            const sessionDuration = 5 * 60 * 1000; // 5 minutes
+            let roundCount = 0;
+
+            function nextPhase() {
+                if (totalTime >= sessionDuration) {
+                    stopBreathing();
+                    appData.games.breathing++;
+                    saveData();
+                    updateStats();
+                    showToast('🫁 WOW! ' + roundCount + ' cycles completed! You\'re a breathing master! 🧘✨');
+                    return;
+                }
+
+                text.textContent = phases[phase];
+                phase = (phase + 1) % phases.length;
+                
+                // Increment cycle count when completing one full breath cycle
+                if (phase === 0) {
+                    roundCount++;
+                }
+                
+                totalTime += durations[phase];
+                setTimeout(nextPhase, durations[(phase - 1 + phases.length) % phases.length]);
+            }
+
+            nextPhase();
+        }
+
+        function stopBreathing() {
+            breathingActive = false;
+            const circle = document.getElementById('breathingCircle');
+            const btn = document.getElementById('breathingBtn');
+            circle.classList.add('paused');
+            circle.style.transform = 'scale(1)';
+            btn.textContent = 'Start Exercise';
+            btn.onclick = () => startBreathingExercise();
+        }
+
+        // ==================== Color Match Game ====================
+        function startColorGame() {
+            if (colorGameActive) return;
+            colorGameActive = true;
+
+            const colors = ['RED', 'BLUE', 'GREEN', 'YELLOW', 'PURPLE', 'ORANGE'];
+            const colorValues = {
+                'RED': '#EF4444',
+                'BLUE': '#3B82F6',
+                'GREEN': '#10B981',
+                'YELLOW': '#F59E0B',
+                'PURPLE': '#A855F7',
+                'ORANGE': '#F97316'
+            };
+
+            let score = 0;
+            let rounds = 0;
+            const maxRounds = 8; // Increased from 5
+            let timeLimit = 3500; // Starts at 3.5 seconds, decreases
+
+            function playRound() {
+                if (rounds >= maxRounds) {
+                    colorGameActive = false;
+                    appData.games.colors++;
+                    saveData();
+                    updateStats();
+                    
+                    let message = '🎨 Game Over! ';
+                    if (score === maxRounds) {
+                        message += '🔥 PERFECT SCORE! LEGENDARY! 🔥';
+                    } else if (score >= 7) {
+                        message += '⚡ AMAZING! Score: ' + score + '/' + maxRounds;
+                    } else if (score >= 5) {
+                        message += '👍 Good! Score: ' + score + '/' + maxRounds;
+                    } else {
+                        message += 'Score: ' + score + '/' + maxRounds;
+                    }
+                    
+                    showToast(message);
+                    document.querySelector('[onclick*="startColorGame"]').textContent = 'Play Again';
+                    return;
+                }
+
+                // 50% chance of matching color, 50% chance of different color
+                const shouldMatch = Math.random() < 0.5;
+                const targetColor = colors[Math.floor(Math.random() * colors.length)];
+                const boxColor = shouldMatch ? 
+                    targetColor : 
+                    colors[Math.floor(Math.random() * colors.length) % colors.length];
+                
+                document.getElementById('targetColor').textContent = targetColor;
+                document.getElementById('colorBox').style.background = colorValues[boxColor];
+                document.getElementById('gameScore').textContent = score;
+                
+                const startTime = Date.now();
+                let clicked = false;
+                const box = document.getElementById('colorBox');
+
+                function handleClick() {
+                    if (clicked) return;
+                    clicked = true;
+                    
+                    const time = (Date.now() - startTime) / 1000;
+                    document.getElementById('gameTime').textContent = time.toFixed(2);
+
+                    if (targetColor === boxColor) {
+                        score++;
+                        showToast('✨ Correct!');
+                    } else {
+                        showToast('❌ Wrong!');
+                    }
+
+                    rounds++;
+                    // Decrease time limit for increased intensity
+                    timeLimit = Math.max(1500, timeLimit - 200);
+                    box.removeEventListener('click', handleClick);
+                    setTimeout(playRound, 800);
+                }
+
+                box.addEventListener('click', handleClick);
+                setTimeout(() => {
+                    if (!clicked) {
+                        showToast('⏰ Time\'s up!');
+                        handleClick();
+                    }
+                }, timeLimit);
+            }
+
+            document.querySelector('[onclick*="startColorGame"]').textContent = 'Playing...';
+            playRound();
+        }
+
+        // ==================== Journal ====================
+        function saveJournal() {
+            const entry = document.getElementById('journalEntry').value.trim();
+            if (!entry) {
+                showToast('Please write something!');
+                return;
+            }
+
+            const journalEntry = {
+                text: entry,
+                date: new Date().toDateString(),
+                timestamp: new Date().getTime()
+            };
+
+            appData.journals.push(journalEntry);
+            saveData();
+            document.getElementById('journalEntry').value = '';
+            displayJournalEntries();
+            showToast('📔 Journal entry saved!');
+        }
+
+        function displayJournalEntries() {
+            const container = document.getElementById('journalEntries');
+            if (appData.journals.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #999; margin-top: 20px;">No journal entries yet. Start writing!</p>';
+                return;
+            }
+
+            const recent = appData.journals.slice(-5).reverse();
+            container.innerHTML = recent.map((entry, idx) => 
+                `<div class="card">
+                    <div class="card-title">📝 ${entry.date}</div>
+                    <div class="card-description">${entry.text.substring(0, 150)}${entry.text.length > 150 ? '...' : ''}</div>
+                    <button class="btn btn-danger" onclick="deleteJournal(${appData.journals.length - 1 - idx})">Delete</button>
+                </div>`
+            ).join('');
+        }
+
+        function deleteJournal(index) {
+            if (confirm('Delete this entry?')) {
+                appData.journals.splice(index, 1);
+                saveData();
+                displayJournalEntries();
+                showToast('🗑️ Entry deleted');
+            }
+        }
+
+        // ==================== Profile ====================
+        function saveProfile() {
+            appData.profile.name = document.getElementById('userName').value;
+            appData.profile.email = document.getElementById('userEmail').value;
+            appData.profile.age = document.getElementById('userAge').value;
+            saveData();
+            showToast('👤 Profile saved!');
+        }
+
+        function loadProfile() {
+            if (appData.profile.name) {
+                document.getElementById('userName').value = appData.profile.name;
+                document.getElementById('userEmail').value = appData.profile.email;
+                document.getElementById('userAge').value = appData.profile.age;
+            }
+            displayJournalEntries();
+        }
+
+        // ==================== Tracker ====================
+        let currentMoodSelection = null;
+        let currentTimeSelection = null;
+        let currentStatusSelection = 'not-started';
+        let currentMonthView = new Date();
+
+        // Initialize tracker data if not exists
+        function initializeTrackerData() {
+            if (!appData.dailyMoodEntries) appData.dailyMoodEntries = [];
+            if (!appData.dailyRoutines) appData.dailyRoutines = [];
+        }
+
+        function switchTrackerTab(tabName) {
+            // Hide all tracker content
+            document.querySelectorAll('.tracker-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Remove active class from all tracker tab buttons
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected content and highlight button
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+
+            // Load content if calendar view
+            if (tabName === 'calendar') {
+                generateCalendar(currentMonthView.getFullYear(), currentMonthView.getMonth());
+            }
+        }
+
+        function selectMood(mood) {
+            currentMoodSelection = mood;
+            // Update button styling
+            document.querySelectorAll('#dailyMoodOptions button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.closest('button').classList.add('active');
+        }
+
+        function selectTimeOfDay(time) {
+            currentTimeSelection = time;
+            // Update button styling
+            document.querySelectorAll('[data-time-btn]').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-time-btn="${time}"]`).classList.add('active');
+        }
+
+        function saveDailyMood() {
+            if (!currentMoodSelection) {
+                showToast('⚠️ Please select a mood');
+                return;
+            }
+            if (!currentTimeSelection) {
+                showToast('⚠️ Please select time of day');
+                return;
+            }
+
+            const notes = document.getElementById('moodNotes').value;
+            const today = new Date().toISOString().split('T')[0];
+
+            initializeTrackerData();
+
+            const moodEntry = {
+                mood: currentMoodSelection,
+                timeOfDay: currentTimeSelection,
+                notes: notes,
+                date: today,
+                timestamp: new Date().getTime()
+            };
+
+            // Remove old entry for today if exists
+            appData.dailyMoodEntries = appData.dailyMoodEntries.filter(
+                entry => entry.date !== today || entry.timeOfDay !== currentTimeSelection
+            );
+
+            appData.dailyMoodEntries.push(moodEntry);
+            saveData();
+
+            // Reset form
+            currentMoodSelection = null;
+            currentTimeSelection = null;
+            document.getElementById('moodNotes').value = '';
+            document.querySelectorAll('#dailyMoodOptions button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('[data-time-btn]').forEach(btn => btn.classList.remove('active'));
+
+            showToast('😊 Mood saved successfully!');
+            displayMoodHistory();
+        }
+
+        function displayMoodHistory() {
+            initializeTrackerData();
+            const today = new Date().toISOString().split('T')[0];
+            const todayEntries = appData.dailyMoodEntries.filter(e => e.date === today);
+
+            const historyDiv = document.getElementById('moodHistory');
+            if (todayEntries.length === 0) {
+                historyDiv.innerHTML = '<p style="color: #999; text-align: center;">No moods logged yet today</p>';
+                return;
+            }
+
+            historyDiv.innerHTML = todayEntries.map(entry => `
+                <div class="mood-entry">
+                    <div>
+                        <span style="font-size: 24px;">${getMoodEmoji(entry.mood)}</span>
+                        <span style="margin-left: 10px; font-weight: 600;">${entry.timeOfDay.charAt(0).toUpperCase() + entry.timeOfDay.slice(1)}</span>
+                        ${entry.notes ? `<p style="margin: 5px 0 0 0; font-size: 13px; color: #666;">${entry.notes}</p>` : ''}
+                    </div>
+                    <span class="mood-time-badge">${entry.mood}</span>
+                </div>
+            `).join('');
+        }
+
+        function setStatus(status) {
+            currentStatusSelection = status;
+            // Update button styling
+            document.querySelectorAll('[data-status-btn]').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-status-btn="${status}"]`).classList.add('active');
+        }
+
+        function saveDailyRoutine() {
+            const routine = document.getElementById('routineInput').value.trim();
+            if (!routine) {
+                showToast('⚠️ Please enter a routine/activity');
+                return;
+            }
+
+            const score = document.getElementById('productivityScore').value;
+            const notes = document.getElementById('routineNotes').value;
+            const today = new Date().toISOString().split('T')[0];
+
+            initializeTrackerData();
+
+            const routineEntry = {
+                routine: routine,
+                status: currentStatusSelection,
+                score: parseInt(score),
+                notes: notes,
+                date: today,
+                timestamp: new Date().getTime()
+            };
+
+            appData.dailyRoutines.push(routineEntry);
+            saveData();
+
+            // Reset form
+            document.getElementById('routineInput').value = '';
+            document.getElementById('productivityScore').value = '5';
+            document.getElementById('routineNotes').value = '';
+            currentStatusSelection = 'not-started';
+            document.querySelectorAll('[data-status-btn]').forEach(btn => btn.classList.remove('active'));
+            document.querySelector('[data-status-btn="not-started"]').classList.add('active');
+
+            showToast('✅ Routine saved successfully!');
+            displayDailyRoutines();
+        }
+
+        function displayDailyRoutines() {
+            initializeTrackerData();
+            const today = new Date().toISOString().split('T')[0];
+            const todayRoutines = appData.dailyRoutines.filter(r => r.date === today);
+
+            const routinesDiv = document.getElementById('dailyRoutinesList');
+            if (todayRoutines.length === 0) {
+                routinesDiv.innerHTML = '<p style="color: #999; text-align: center;">No routines added yet today</p>';
+                return;
+            }
+
+            routinesDiv.innerHTML = todayRoutines.map((routine, index) => `
+                <div class="routine-item ${routine.status}">
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; margin-bottom: 5px;">${routine.routine}</div>
+                        ${routine.notes ? `<div style="font-size: 12px; color: #666;">${routine.notes}</div>` : ''}
+                        <div style="font-size: 11px; color: #999; margin-top: 5px;">Score: ${routine.score}/10</div>
+                    </div>
+                    <div class="routine-status ${routine.status}">
+                        ${routine.status.replace('-', ' ').toUpperCase()}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function previousMonth() {
+            currentMonthView.setMonth(currentMonthView.getMonth() - 1);
+            generateCalendar(currentMonthView.getFullYear(), currentMonthView.getMonth());
+        }
+
+        function nextMonth() {
+            currentMonthView.setMonth(currentMonthView.getMonth() + 1);
+            generateCalendar(currentMonthView.getFullYear(), currentMonthView.getMonth());
+        }
+
+        function generateCalendar(year, month) {
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                'July', 'August', 'September', 'October', 'November', 'December'];
+            
+            const monthHeader = document.getElementById('currentMonth');
+            monthHeader.textContent = `${monthNames[month]} ${year}`;
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            const calendarGrid = document.getElementById('calendarGrid');
+            calendarGrid.innerHTML = '';
+
+            // Add empty cells for days before month starts
+            for (let i = 0; i < firstDay; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'calendar-day';
+                emptyCell.style.background = '#F9F9F9';
+                calendarGrid.appendChild(emptyCell);
+            }
+
+            // Get mood data for this month
+            const moodData = getMoodDataForMonth(year, month);
+            const today = new Date().toISOString().split('T')[0];
+
+            // Add days of month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const dayCell = document.createElement('div');
+                dayCell.className = 'calendar-day';
+                dayCell.textContent = day;
+
+                const mood = moodData[dateStr];
+                if (mood) {
+                    if (mood >= 4) dayCell.classList.add('good');
+                    else if (mood >= 3) dayCell.classList.add('medium');
+                    else dayCell.classList.add('low');
+                }
+
+                if (dateStr === today) {
+                    dayCell.classList.add('today');
+                }
+
+                dayCell.style.cursor = 'pointer';
+                dayCell.onclick = () => showDayDetails(dateStr);
+
+                calendarGrid.appendChild(dayCell);
+            }
+
+            // Update monthly stats
+            updateMonthlyStats(year, month);
+        }
+
+        function getMoodDataForMonth(year, month) {
+            initializeTrackerData();
+            const moodData = {};
+
+            appData.dailyMoodEntries.forEach(entry => {
+                const entryDate = new Date(entry.date);
+                if (entryDate.getFullYear() === year && entryDate.getMonth() === month) {
+                    const numericMood = parseInt(entry.mood.split('-')[0]);
+                    if (!moodData[entry.date]) {
+                        moodData[entry.date] = numericMood;
+                    } else {
+                        moodData[entry.date] = Math.max(moodData[entry.date], numericMood);
+                    }
+                }
+            });
+
+            return moodData;
+        }
+
+        function updateMonthlyStats(year, month) {
+            initializeTrackerData();
+            const monthStart = new Date(year, month, 1);
+            const monthEnd = new Date(year, month + 1, 0);
+
+            const moodEntries = appData.dailyMoodEntries.filter(entry => {
+                const date = new Date(entry.date);
+                return date >= monthStart && date <= monthEnd;
+            });
+
+            const routineEntries = appData.dailyRoutines.filter(entry => {
+                const date = new Date(entry.date);
+                return date >= monthStart && date <= monthEnd;
+            });
+
+            const completedRoutines = routineEntries.filter(r => r.status === 'completed').length;
+            const avgScore = routineEntries.length > 0
+                ? (routineEntries.reduce((sum, r) => sum + r.score, 0) / routineEntries.length).toFixed(1)
+                : 0;
+
+            const moods = moodEntries.map(e => parseInt(e.mood.split('-')[0]));
+            const bestMood = moods.length > 0 ? Math.max(...moods) : 0;
+            const avgMood = moods.length > 0 ? (moods.reduce((a, b) => a + b, 0) / moods.length).toFixed(1) : 0;
+
+            const statsDiv = document.getElementById('monthlyStats');
+            statsDiv.innerHTML = `
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                    <div style="background: #F0F4FF; padding: 15px; border-radius: 10px; text-align: center;">
+                        <div style="font-size: 24px; font-weight: 700; color: #667eea;">${moodEntries.length}</div>
+                        <div style="font-size: 12px; color: #999;">Mood Entries</div>
+                    </div>
+                    <div style="background: #F0F4FF; padding: 15px; border-radius: 10px; text-align: center;">
+                        <div style="font-size: 24px; font-weight: 700; color: #667eea;">${avgMood}</div>
+                        <div style="font-size: 12px; color: #999;">Avg Mood</div>
+                    </div>
+                    <div style="background: #F0F4FF; padding: 15px; border-radius: 10px; text-align: center;">
+                        <div style="font-size: 24px; font-weight: 700; color: #10B981;">${completedRoutines}</div>
+                        <div style="font-size: 12px; color: #999;">Completed Tasks</div>
+                    </div>
+                    <div style="background: #F0F4FF; padding: 15px; border-radius: 10px; text-align: center;">
+                        <div style="font-size: 24px; font-weight: 700; color: #10B981;">${avgScore}</div>
+                        <div style="font-size: 12px; color: #999;">Avg Productivity</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showDayDetails(dateStr) {
+            initializeTrackerData();
+            const dayMoods = appData.dailyMoodEntries.filter(e => e.date === dateStr);
+            const dayRoutines = appData.dailyRoutines.filter(e => e.date === dateStr);
+
+            if (dayMoods.length === 0 && dayRoutines.length === 0) {
+                showToast('No data for this day');
+                return;
+            }
+
+            let detailsHTML = `<div style="font-weight: 600; margin-bottom: 10px; color: #667eea;">📅 ${dateStr}</div>`;
+
+            if (dayMoods.length > 0) {
+                detailsHTML += '<div style="margin-bottom: 10px;"><strong>Moods:</strong><br>';
+                dayMoods.forEach(mood => {
+                    detailsHTML += `${getMoodEmoji(mood.mood)} ${mood.timeOfDay}<br>`;
+                });
+                detailsHTML += '</div>';
+            }
+
+            if (dayRoutines.length > 0) {
+                detailsHTML += '<div><strong>Routines:</strong><br>';
+                dayRoutines.forEach(routine => {
+                    detailsHTML += `✓ ${routine.routine} (${routine.status})<br>`;
+                });
+                detailsHTML += '</div>';
+            }
+
+            showToast(detailsHTML);
+        }
+
+        // ==================== Utilities ====================
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Initialize app on load
+        window.addEventListener('load', init);
+
+        // Handle app visibility
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                updateStats();
+            }
+        });
+    </script>
+</body>
+</html>
